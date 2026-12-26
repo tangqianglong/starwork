@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff9e9">
-<meta name="description" content="星火工坊出品的像素职场养成游戏《摸鱼公司》。跟小满一起面试、接单、钓鱼、升职。免费在线试玩，免注册，在本机继续游戏。">
+<meta name="description" content="星火工坊出品的像素职场养成游戏《摸鱼公司》。从鱼塘站出发，跟小满躲主管、派车、印花，和搭档同屏接急件。免注册试玩 v0.6，也可继续 v0.4 原版。">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>星火工坊 · 摸鱼公司</title>
+<title>摸鱼公司 · 鱼塘站｜星火工坊</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <style>*{box-sizing:border-box}
 :root{--ink:#262746;--paper:#fffaf0;--sun:#ffcc4e;--mint:#6de1bb;--line:3px solid var(--ink);--muted:#525268}
@@ -23,32 +23,35 @@ h1,h2,h3,p{margin:0}
 svg:not(.symbols){display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square;stroke-linejoin:round;flex:none}
 .symbols{position:absolute;pointer-events:none}
 .wrap{width:min(1160px,91%);margin-inline:auto}
-header{border-bottom:var(--line);background:#fffaf0}
-.nav,.brand,nav,.save-btn,.edition,.autosave,.section-head,h2,.deskbar,.btn,.actions,.dialog-head,footer,footer div{display:flex;align-items:center}
+body>header{border-bottom:var(--line);background:#fffaf0}
+.nav,.brand,nav,.post-link,.edition,.autosave,.section-head,h2,.deskbar,.btn,.actions,.dialog-head,footer,footer div{display:flex;align-items:center}
 .nav,footer,.dialog-head{justify-content:space-between}
-.nav{min-height:80px}
-.brand{gap:10px;font-size:24px;font-weight:1000;letter-spacing:.04em;line-height:1.24}
+.nav{min-height:76px;gap:12px;flex-wrap:wrap}
+.brand{min-height:44px;gap:10px;font-size:24px;font-weight:1000;letter-spacing:.04em;line-height:1.24}
 .brand img{image-rendering:pixelated}
-.brand small{display:block;letter-spacing:.31em;font:bold 12px/1.4 monospace;letter-spacing:.32em;margin-left:1px}
-nav,footer div{gap:32px}
+.brand small{display:block;font:bold 12px/1.4 monospace;letter-spacing:.32em;margin-left:1px}
+nav,footer div{gap:clamp(14px,2.5vw,32px);flex-wrap:wrap}
 nav{font-weight:800}
-nav>a,footer a{display:flex;align-items:center;min-height:44px}
-.save-btn{gap:8px;padding:7px 17px;border:2px solid;border-radius:9px;background:#fff0bf;box-shadow:0 3px var(--ink);font-size:15px}
+nav>a,footer a{display:flex;align-items:center;min-height:44px;min-width:44px;justify-content:center}
+nav>a[href="#legacy"]{gap:.3em}
+.post-link{gap:8px;padding:7px 17px;border:2px solid;border-radius:9px;background:#fff0bf;box-shadow:0 3px var(--ink);font-size:15px}
 .hero{position:relative;isolation:isolate;border-bottom:var(--line);background:linear-gradient(0deg,#ffdfa1 0%,#ffefc4 45%,#fff4d6 100%)}
 .hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(#cb93383d 1px,transparent 1.5px);background-size:14px 14px;mask-image:linear-gradient(80deg,#0004,#000)}
 .sky{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}
 .sky svg:not(.symbols){position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:max(100%,1340px);height:auto;stroke:none;shape-rendering:crispEdges}
-.feature{position:relative;display:grid;grid-template-columns:.81fr 1.19fr;grid-template-rows:auto auto;gap:24px 4%;padding:clamp(45px,4.9vw,78px) 0 clamp(54px,5.6vw,90px)}
+.feature{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto auto;gap:23px 4%;padding:clamp(38px,4vw,64px) 0 clamp(48px,4.8vw,76px)}
 .copy{align-self:end}
-.edition{gap:9px;color:#614534;font-size:14px;font-weight:800}
+.edition{gap:10px;color:#5f3f2b;font-size:16px;font-weight:850}
 .edition i{width:10px;height:10px;border:2px solid var(--ink);background:var(--mint);box-shadow:1px 1px var(--ink)}
 .edition span{font:bold 15px ui-monospace,monospace}
 .edition b{background:#ce995e;width:2px;height:13px;margin-inline:2px}
 h1{display:inline-block;position:relative;font-size:clamp(52px,6.2vw,86px);font-weight:1000;letter-spacing:.022em;line-height:1.34;margin:7px 0 8px -.04em;white-space:nowrap;-webkit-text-stroke:.025em currentColor;text-shadow:0 .047em #fff7dd,.041em .09em #ff9447}
 h1 svg:not(.symbols){position:absolute;right:-.51em;top:0;width:.47em;height:.55em;stroke:none}
 .tagline{font-size:clamp(19px,1.72vw,24px);font-weight:850;margin:5px 0}
-.intro{font-size:16px;color:#514958;font-weight:550;max-width:24em;line-height:1.8}
-.media{align-self:center;grid-column:2;grid-row:1/3;position:relative;min-width:0}
+.intro{font-size:16px;color:#514958;font-weight:550;max-width:24em;line-height:1.8;text-wrap:pretty}
+.station{grid-column:2;grid-row:1/3;align-self:center;border:3px solid #1b1d35;padding:5px;background:#383a66;border-radius:16px;box-shadow:inset 0 2px #717698,0 5px #615270,0 8px var(--ink),9px 15px #80502e30}
+.station img{width:100%;height:auto;display:block;border-radius:8px;image-rendering:pixelated;background:#282951}
+.media{position:relative;min-width:0}
 .screen{background:var(--ink);padding:8px 8px 2px;border-radius:16px;box-shadow:0 5px 0 #615270,0 8px 0 var(--ink),9px 15px 0 #80502e30;overflow:hidden}
 canvas{display:block;image-rendering:pixelated}
 #scene{width:100%;height:auto;aspect-ratio:2;border-radius:9px 9px 3px 3px;background:#fcb985 url(./cover.png) center/cover}
@@ -65,16 +68,41 @@ canvas{display:block;image-rendering:pixelated}
 .actions{gap:14px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:var(--line);padding:11px 20px;border-radius:10px;box-shadow:0 4px 0 var(--ink);background:#fffbed;gap:10px;font-weight:850;font-size:17px;min-height:54px;transition:transform .14s,box-shadow .14s}
 .primary{background:var(--mint)}
-#launch{font-size:20px;padding-inline:31px}
+.quick{background:var(--sun)}
+.start .btn{padding:12px 21px;font-size:18px;font-weight:900;box-shadow:inset 0 3px #fff8,0 4px var(--ink)}
+.hint,.local{display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:650}
+.hint{margin-top:19px;line-height:1.5;color:#573c33}
+.hint svg:not(.symbols){color:#a9421c;width:15px;height:15px;margin-top:3px}
+.local{margin-top:23px;color:var(--muted)}
+.local svg:not(.symbols){width:17px;height:17px;margin-top:3px}
+#launch{font-size:18px;padding-inline:22px}
 .autosave{gap:8px;font-weight:650;color:#645044;font-size:14px;margin-top:18px}
 .autosave svg:not(.symbols){width:16px;height:16px}
 .autosave.warn,#message.error{color:#9c3329}
-#modes{padding:35px 0 53px}
+#modes{padding:30px 0 36px}
 .section-head{gap:21px;margin-bottom:18px}
 .section-head div{flex:1;height:2px;background:repeating-linear-gradient(to right,#ddd3be 0 6px,transparent 6px 11px)}
-.section-head button{display:flex;gap:6px;align-items:center;font-size:15px;font-weight:800}
+.section-head a,.transfer a{display:flex;gap:6px;align-items:center;min-height:44px;font-size:15px;font-weight:850;color:#195c51}
 h2{font-size:26px;gap:12px;font-weight:900;letter-spacing:.02em}
 h2 svg:not(.symbols){width:34px;height:30px;stroke-width:2}
+/* 四个直达入口的图标沿用鱼塘站配色。原版卡片保留原有画布。 */
+.tickets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ticket{--fill:#c5f2e1;display:grid;position:relative;align-content:center;align-items:center;grid-template-columns:76px 1fr;gap:2px 11px;padding:18px 12px;min-height:116px;border:var(--line);border-radius:12px;background:var(--fill);box-shadow:inset 0 4px #fff9,0 4px var(--ink);transition:transform .14s,box-shadow .14s}
+.ticket:nth-child(2){--fill:#cddfff}
+.ticket:nth-child(3){--fill:#ffe2a3}
+.ticket:nth-child(4){--fill:#ffd1c4}
+.ticket svg.pixel{display:block;grid-row:1/3;width:100%;height:auto;stroke:none;shape-rendering:crispEdges;filter:drop-shadow(0 4px #28264925)}
+.ticket strong{align-self:end;font-size:21px;font-weight:950;line-height:1.35}
+.ticket small{align-self:start;color:#414156;line-height:1.5;font-size:14px;font-weight:650;text-wrap:balance}
+#feedback{scroll-margin-top:8px}
+#legacy{border-top:3px dashed #d7c8b2;padding:42px 0 54px}
+.legacy-intro{display:grid;grid-template-columns:1fr minmax(0,46%);align-items:center;gap:5%}
+.old-copy>p:not(.autosave){max-width:29em;line-height:1.75;margin:13px 0 20px;color:#484756;font-weight:550}
+#legacyTitle span{display:inline-block;font-size:16px;font-weight:850;letter-spacing:0;padding:5px 11px;border:2px solid var(--ink);border-radius:7px;background:#e4ddff}
+.transfer{display:flex;align-items:center;gap:20px;padding:16px 20px;margin:34px 0 24px;background:#f5ebd7;border-block:2px solid #e6d9ba}
+.transfer p{font-size:15px;font-weight:600;line-height:1.7}
+.transfer .btn{flex:none;min-height:46px;gap:7px;font-size:16px;padding:6px 13px;border:2px solid;box-shadow:0 3px}
+.transfer a{flex:none}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
 .mode{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;border:var(--line);border-radius:14px;box-shadow:0 5px 0 var(--ink);background:var(--fill);padding:20px 22px 18px;transition:all .15s;--fill:#c5f1dd;--tint:#81d3b1}
 .mode:nth-child(2){--fill:#ffe4ab;--tint:#f7b855}
@@ -112,19 +140,31 @@ dialog .actions{margin:18px 0}
 #saveWarning,#impact{font-size:14px;color:#873528;background:#ffdfcf;padding:8px 10px;border-radius:6px}
 #incoming{margin-top:12px}
 @media(hover:hover){
- a:hover:not(.brand):not(.btn):not(.mode),button:hover:not(:disabled):not(.btn):not(.flip):not(.motion){color:#ac3b26}
- .btn:hover:not(:disabled),.mode:hover,.save-btn:hover{transform:translateY(-3px);box-shadow:0 7px var(--ink)}
+ a:hover:not(.brand):not(.btn):not(.mode):not(.ticket),button:hover:not(:disabled):not(.btn):not(.flip):not(.motion){color:#ac3b26}
+ .btn:hover:not(:disabled),.mode:hover,.ticket:hover,.post-link:hover{transform:translateY(-3px);box-shadow:0 7px var(--ink)}
  .flip:hover,.motion:hover{background:#484866}
 }
-.btn:active:not(:disabled),.mode:active,.save-btn:active{transform:translateY(3px);box-shadow:0 1px var(--ink)}
+.btn:active:not(:disabled),.mode:active,.ticket:active,.post-link:active{transform:translateY(3px);box-shadow:0 1px var(--ink)}
+@media(max-width:1150px){
+ .ticket{grid-template-columns:62px 1fr;padding:15px 9px;gap:3px 8px}
+ .ticket strong{font-size:19px}
+ .ticket small{font-size:13px}
+}
 @media(max-width:1050px){
- .feature{grid-template-columns:.85fr 1.15fr;gap:18px 3.5%;padding:37px 0 52px}
+ .tickets{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ticket{grid-template-columns:82px 1fr;padding:13px 23px;gap:2px 16px;min-height:100px}
+ .ticket strong{font-size:21px}
+ .ticket small{font-size:14px}
+ .start .btn{padding-inline:14px;font-size:16px;gap:6px}
+ .start .actions{gap:10px}
+ .old-copy .btn{font-size:16px}
+ .transfer{gap:14px;padding-inline:14px}
+ .feature{gap:18px 3.5%;padding:37px 0 52px}
  .tiles{gap:16px}
  .mode{padding:18px 15px}
- .mode small{max-width:61%}
+ .mode small{max-width:61%;margin-bottom:16px}
  .mode canvas{width:39%;right:1%;bottom:16%}
  .mode b{margin-top:auto}
- .mode small{margin-bottom:16px}
  #launch{padding-inline:21px}
  .intro{font-size:15px}
 }
@@ -136,10 +176,20 @@ dialog .actions{margin:18px 0}
  .copy,.start{align-self:center}
  .copy{text-align:center}
  .intro{display:none}
- .edition,.start .actions,.autosave{justify-content:center}
+ .edition,.start .actions,.hint{justify-content:center}
  .tagline{font-size:18px;margin:3px 0 0}
  h1{font-size:clamp(46px,10vw,65px);line-height:1.27;margin:2px 0}
- .media{width:100%}
+ .station,.media{width:100%}
+ .station{max-width:545px;padding:3px;border-radius:13px;box-shadow:inset 0 2px #717698,0 3px #635871,0 5px var(--ink),5px 9px #80502e30}
+ .ticket{grid-template-columns:70px 1fr;gap:3px 10px;padding:14px}
+ .start .btn{padding:10px 21px;font-size:18px}
+ .hint{margin-top:16px}
+ #legacy{padding:32px 0 40px}
+ .legacy-intro{grid-template-columns:1fr;gap:18px}
+ .old-copy>p:not(.autosave){max-width:none}
+ .transfer{display:grid;grid-template-columns:1fr auto;margin:28px 0 20px;gap:10px 7px}
+ .transfer p{grid-column:1/-1;grid-row:1}
+ .transfer .btn{justify-self:start}
  .screen{padding:6px 6px 0;border-radius:12px;box-shadow:0 3px 0 #635871,0 5px var(--ink),5px 9px 0 #80502e30}
  .deskbar{min-height:44px}
  .tiles{grid-template-columns:1fr}
@@ -151,17 +201,33 @@ dialog .actions{margin:18px 0}
  .sky svg:not(.symbols){left:65%}
  #modes{padding:24px 0 36px}
 }
+@media(max-width:670px){
+ nav>button{display:none}
+ .tiny-notes{display:block}
+}
 @media(max-width:600px){
- nav>a{display:none}
+ nav>a:first-child{display:none}
+ .tickets{gap:14px 11px}
+ .ticket{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;align-content:start;padding:13px 6px 14px}
+ .ticket svg.pixel{width:77px;grid-row:auto;margin:0 0 6px}
+ .ticket strong{font-size:19px}
+ .ticket small{font-size:13px}
+ footer div{gap:14px;flex-wrap:wrap;justify-content:center}
  nav{gap:14px;font-size:14px}
  .brand{gap:6px;font-size:20px}
  .brand img{width:34px;height:34px}
  .brand small{font-size:10px}
- .save-btn{padding:6px 11px;font-size:14px;gap:5px}
- .save-btn svg:not(.symbols){width:17px}
+ .post-link{padding:6px 11px;font-size:14px;gap:5px}
+ .post-link svg:not(.symbols){width:17px}
  .nav{min-height:64px}
  .feature{gap:18px;padding:23px 0 28px}
- .start{margin-top:5px}
+ .start{margin-top:3px;width:100%}
+ .start .btn{padding-inline:13px;font-size:16px;min-height:50px}
+ .hint,.local{font-size:13px}
+ .local{margin-top:20px}
+ .transfer p{font-size:14px}
+ .transfer .btn{padding-inline:9px;font-size:15px;gap:5px}
+ .transfer a{font-size:14px}
  .edition{font-size:13px}
  .capture{font-size:13px}
  .dots{padding:0 3px;gap:5px}
@@ -177,10 +243,19 @@ dialog .actions{margin:18px 0}
  dialog .btn{padding:6px 10px;font-size:15px;min-height:46px}
  .actions{gap:10px}
 }
+@media(max-width:410px){
+ nav>a[href="#legacy"] span{display:none}
+ nav{gap:7px}
+ .nav{gap:6px}
+ .tickets{gap:14px 9px}
+ .ticket{padding-inline:7px}
+ .ticket strong{font-size:18px}
+ .ticket small{max-width:8em}
+ .start .actions{gap:8px}
+ .start .btn{padding-inline:10px;gap:4px;font-size:15px}
+}
 @media(max-width:365px){
- nav>button:not(.save-btn){display:none}
  footer div{gap:12px;font-size:13px;flex-wrap:wrap;justify-content:center}
- .tiny-notes{display:block}
  .mode canvas{width:36%;right:2%}
  .mode{padding:15px}
  .mode small{font-size:13px}
@@ -188,11 +263,132 @@ dialog .actions{margin:18px 0}
  .deskbar .capture{font-size:12px}
  .dots{gap:3px}
  .feature{padding-top:16px}
- .section-head button{font-size:14px}
+ .section-head a{font-size:14px}
+ .post-link{padding-inline:8px}
+ .post-link svg:not(.symbols){display:none}
+ .brand{font-size:18px}
+ .brand small{letter-spacing:.22em}
+ .start .btn{padding-inline:7px}
+ .start .btn svg:not(.symbols){width:16px}
+ .transfer{padding-inline:8px}
+ .transfer .btn{font-size:14px}
+ .transfer a{gap:1px}
+ .ticket svg.pixel{width:66px}
+ .old-copy .btn,#launch{font-size:15px;padding-inline:12px}
  dialog .btn{padding:5px 8px}
  dialog .btn svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* 信封只占用挂载块内的正常文档流。 */
+.pv-root{
+  --pv-ink:#232944;--pv-paper:#fffaf0;--pv-honey:#ffcd53;--pv-mint:#80e7c3;
+  display:block;position:relative;width:100%;min-width:0;max-width:550px;
+  color:var(--pv-ink);margin:12px auto 5px;padding:0 3px 4px;
+  text-align:left;font:600 15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:normal;overflow-wrap:anywhere;container-type:inline-size
+}
+.pv-root,.pv-root *{box-sizing:border-box}
+.pv-root [hidden]{display:none!important}
+.pv-root p{margin:0}
+.pv-root .pv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pv-root button,#lobbyGame .pv-root button{
+  display:flex;align-items:center;justify-content:center;position:relative;min-height:44px;min-width:44px;
+  width:100%;padding:7px 6px;margin:0;border:2px solid var(--pv-ink);border-radius:8px;
+  background:var(--pv-paper);color:var(--pv-ink);font:inherit;font-weight:850;
+  line-height:1.3;white-space:normal;letter-spacing:0;box-shadow:inset 0 -3px #efd79a,0 3px var(--pv-ink);
+  touch-action:manipulation;cursor:pointer;transition:none;transform:none;filter:none
+}
+.pv-root .pv-trigger,#lobbyGame .pv-root .pv-trigger{
+  gap:10px;min-height:46px;color:#fff9dc;background:#283855;letter-spacing:.04em;
+  box-shadow:inset 0 2px #5e7995,inset 0 -3px #16233c,0 3px #161f36
+}
+.pv-root .pv-caption{font-size:16px;color:#fff9dc}
+.pv-root .pv-mark{position:relative;width:14px;height:14px;margin-left:4px}
+.pv-mark:before,.pv-mark:after{content:"";position:absolute;background:var(--pv-mint)}
+.pv-mark:before{width:14px;height:2px;left:0;top:6px}
+.pv-mark:after{width:2px;height:14px;left:6px;top:0}
+.pv-trigger[aria-expanded=true] .pv-mark:after{display:none}
+.pv-root .pv-letter{
+  position:relative;display:block;width:24px;height:16px;flex:none;border:2px solid #ffeb93;
+  background:var(--pv-honey);box-shadow:0 2px #b66833
+}
+.pv-letter:before,.pv-letter:after{content:"";position:absolute}
+.pv-letter:before{
+  left:0;right:0;top:0;height:9px;background:#a75232;
+  clip-path:polygon(0 0,15% 0,15% 22%,30% 22%,30% 44%,45% 44%,45% 66%,55% 66%,55% 44%,70% 44%,70% 22%,85% 22%,85% 0,100% 0,100% 33%,85% 33%,85% 55%,70% 55%,70% 77%,55% 77%,55% 100%,45% 100%,45% 77%,30% 77%,30% 55%,15% 55%,15% 33%,0 33%)
+}
+.pv-letter:after{right:-4px;bottom:-3px;width:6px;height:6px;border:2px solid var(--pv-ink);background:#ff826c}
+.pv-root[data-copied=yes] .pv-letter:after{background:var(--pv-mint);box-shadow:3px -3px #fff8d0}
+.pv-root .pv-body{
+  display:block;margin:8px 0 0;padding:12px 10px 10px;background:var(--pv-paper);
+  border:2px solid var(--pv-ink);border-radius:9px;box-shadow:0 3px var(--pv-ink)
+}
+.pv-root .pv-choices{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;
+  padding:0;margin:0 0 13px;gap:7px;min-width:0;min-inline-size:0;border:0
+}
+.pv-root .pv-option{display:block;position:relative;min-width:0;touch-action:manipulation}
+.pv-option .pv-radio{
+  position:absolute;inset:0;z-index:1;opacity:0;cursor:pointer;
+  width:100%;height:100%;min-height:44px;min-width:44px;padding:0;margin:0
+}
+.pv-root .pv-face{
+  display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:center;align-content:center;
+  position:relative;padding:5px 3px;border:2px solid var(--pv-ink);border-radius:7px;
+  background:#fff4ce;box-shadow:0 3px var(--pv-ink);font-size:14px;line-height:1.35;
+  font-weight:800;min-height:44px;height:100%;text-align:center
+}
+.pv-root .pv-word{white-space:nowrap}
+.pv-radio:checked+.pv-face{background:var(--pv-mint);box-shadow:inset 0 -3px #4cbba0,0 3px var(--pv-ink)}
+.pv-radio:checked+.pv-face:after{
+  content:"";position:absolute;right:-2px;top:-3px;width:11px;height:11px;background:var(--pv-ink);
+  clip-path:polygon(0 40%,28% 40%,28% 60%,46% 60%,46% 32%,65% 32%,65% 12%,100% 12%,100% 50%,78% 50%,78% 70%,58% 70%,58% 95%,25% 95%,25% 78%,0 78%)
+}
+.pv-root .pv-mode,.pv-root .pv-reason{
+  display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;min-width:0
+}
+.pv-root .pv-label{font-weight:820}
+.pv-root .pv-select,.pv-root textarea{
+  display:block;min-height:44px;width:100%;min-width:0;max-width:100%;padding:7px 8px;
+  font:550 16px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#ffffff;color:var(--pv-ink);border:2px solid #5a6079;border-radius:6px;
+  margin:0;resize:vertical;scroll-margin-block:10px
+}
+.pv-root .pv-select{cursor:pointer}
+.pv-root textarea{grid-column:1/-1}
+.pv-root textarea::placeholder{color:#646477;opacity:1}
+.pv-root .pv-headline{font-size:14px;font-weight:780;color:#215d57;margin:9px 0;padding:6px 0;border-block:2px dashed #e0c994}
+.pv-root .pv-count{text-align:right;font-size:13px;color:#52526c;font-variant-numeric:tabular-nums}
+.pv-root .pv-tip,.pv-root .pv-guide{font-size:14px;color:#504b5f;margin-top:5px}
+.pv-root .pv-tip{color:#873b24}
+.pv-root .pv-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 8px}
+.pv-root .pv-copy,#lobbyGame .pv-root .pv-copy{background:var(--pv-mint);box-shadow:inset 0 -3px #52bd98,0 3px var(--pv-ink)}
+.pv-root .pv-close,#lobbyGame .pv-root .pv-close{background:transparent;border-color:transparent;box-shadow:none;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.pv-root .pv-status{color:#14544c;font-size:14px;margin:9px 0 6px}
+.pv-root .pv-status:empty{display:none}
+.pv-root button:disabled,#lobbyGame .pv-root button:disabled{
+  background:#ece9df;color:#686375;border-color:#8a8592;opacity:1;cursor:default;
+  box-shadow:0 2px #8a8592;transform:none;filter:none
+}
+.pv-root button:focus-visible,#lobbyGame .pv-root button:focus-visible,
+.pv-radio:focus-visible+.pv-face,.pv-root textarea:focus-visible,.pv-root select:focus-visible{
+  outline:3px solid #085baf;outline-offset:2px;filter:none;box-shadow:0 0 0 2px #fffdf4
+}
+@media(hover:hover){
+  .pv-root button:hover:enabled,#lobbyGame .pv-root button:hover:enabled,.pv-radio:hover+.pv-face{
+    filter:brightness(.96);transform:none;text-decoration:underline;text-underline-offset:3px
+  }
+  .pv-root .pv-trigger:hover:enabled,#lobbyGame .pv-root .pv-trigger:hover:enabled{color:#fff9dc;filter:brightness(1.14)}
+}
+@media(forced-colors:active){
+  .pv-radio:checked+.pv-face{outline:3px double Highlight;outline-offset:-5px}
+  .pv-radio:focus-visible+.pv-face{outline:3px solid Highlight;outline-offset:2px}
+}
+@container (min-width:390px){
+  .pv-root .pv-body{padding:16px 16px 9px}
+  .pv-root .pv-face{flex-direction:row;flex-wrap:wrap;font-size:15px;padding:8px 3px}
+}
 </style>
 </head>
 <body id="top">
@@ -203,13 +399,45 @@ dialog .actions{margin:18px 0}
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M4 16v5h16v-5"/></symbol>
 <symbol id="star" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M7 0h2v4h2v2h2v1h3v2h-3v1h-2v2H9v4H7v-4H5v-2H3V9H0V7h3V6h2V4h2z"/></symbol>
 <symbol id="pad" viewBox="0 0 30 24"><path fill="#73ddbc" d="M6 4h18v2h2l2 11v3h-5l-5-5h-6l-5 5H2v-4L4 6h2z"/><path d="M7 10h6m-3-3v6m8-2h1m2-3h1"/></symbol>
+<symbol id="letter" viewBox="0 0 24 20"><path fill="#fff9de" d="M2 3h20v14H2z"/><path d="m3 4 9 7 9-7"/></symbol>
+<!-- 四枚站牌按同一套 48 × 34 像素网格绘制。 -->
+<symbol id="van" viewBox="0 0 48 34">
+  <path fill="#262746" d="M3 4h26v6h10v4h3v4h3v10h-4v3h-9v-3H17v3H8v-3H3z"/>
+  <path fill="#fff9dc" d="M5 6h22v16H5zM30 12h7v3h3v4H30z"/>
+  <path fill="#3e8abe" d="M5 20h22v5H5zM29 20h14v5H29z"/><path fill="#99e5f7" d="M31 13h5v3h3v2h-8z"/>
+  <path fill="#f26056" d="M15 8h4v3h3v4h-3v3h-4v-3h-3v-4h3z"/><path fill="#ffca51" d="M16 12h2v2h-2zM40 21h3v3h-3z"/>
+  <path fill="#262746" d="M9 23h7v6H9zM33 23h7v6h-7z"/><path fill="#e4edf1" d="M11 25h3v3h-3zM35 25h3v3h-3z"/>
+</symbol>
+<symbol id="print-card" viewBox="0 0 48 34">
+  <path fill="#262746" d="M2 8h31v23H2z"/><path fill="#f87f69" d="M4 10h27v19H4z"/>
+  <path fill="#262746" d="M10 3h35v25H10z"/><path fill="#fff8dc" d="M12 5h31v21H12z"/>
+  <path fill="#525589" d="M14 7h27v16H14z"/><path fill="#80dbe5" d="M14 18h9v2h10v-2h8v5H14z"/>
+  <path fill="#ffcd50" d="M17 9h4v4h-4zM27 12h4v2h-4zM36 10h2v2h-2z"/>
+  <path fill="#fff8dd" d="M26 14h6v5h2v2H24v-2h2zM17 20h4v1h-4z"/><path fill="#ff6656" d="M26 10h6v2h-6zM26 16h6v2h-6z"/>
+</symbol>
+<symbol id="workshop" viewBox="0 0 48 34">
+  <path fill="#262746" d="M3 6h8V3h24v3h5v5h4v6h-3v14H6V17H3z"/>
+  <path fill="#fff8da" d="M8 17h31v12H8zM13 5h20v3H13z"/>
+  <path fill="#ff765e" d="M5 9h33v3h4v4H5z"/><path fill="#fff4c7" d="M11 9h5v7h-5zM22 9h5v7h-5zM33 9h4v7h-4z"/>
+  <path fill="#262746" d="M10 19h15v8H10zM28 19h9v10h-9z"/><path fill="#83c8e6" d="M12 21h11v4H12zM30 21h5v7h-5z"/>
+  <path fill="#4da881" d="M3 20h3v3h3v-3h2v6H3z"/><path fill="#ae5b3c" d="M5 26h5v4H5z"/>
+</symbol>
+<symbol id="duet" viewBox="0 0 48 34">
+  <path fill="#262746" d="M2 10h3V6h13v4h3v5h6v-5h3V6h13v4h3v17h-3v3h-8v-4h-4v-4H17v4h-4v4H5v-3H2z"/>
+  <path fill="#71daba" d="M4 12h3V8h9v4h3v8h-4v4h-4v4H6v-3H4z"/>
+  <path fill="#ff8c6b" d="M29 12h3V8h9v4h3v13h-2v3h-5v-4h-4v-4h-4z"/>
+  <path fill="#262746" d="M10 12h3v3h3v3h-3v3h-3v-3H7v-3h3zM33 16h4v4h-4zM38 12h4v4h-4z"/>
+  <path fill="#fff9d9" d="M8 9h7v2H8zM33 9h7v2h-7zM21 17h6v3h-6z"/>
+  <path fill="#ed505d" d="M21 4h2v2h2V4h2v5h-2v2h-2V9h-2z"/>
+</symbol>
 </svg>
 <header><div class="wrap nav">
   <a class="brand" href="#top"><img src="./favicon.svg" width="43" height="43" alt=""><span>星火工坊<small>STARWORK</small></span></a>
   <nav aria-label="主导航">
-    <a href="#modes">游戏玩法</a>
+    <a href="#modes">选个玩法</a>
+    <a href="#legacy" aria-label="v0.4 原版"><span>v0.4</span>原版</a>
     <button data-open="notes">更新手记</button>
-    <button class="save-btn" data-open="backups"><svg><use href="#save"/></svg>我的存档</button>
+    <a class="post-link" href="#feedback"><svg aria-hidden="true"><use href="#letter"/></svg>给工坊捎句话</a>
   </nav>
 </div></header>
 <main>
@@ -217,12 +445,58 @@ dialog .actions{margin:18px 0}
     <div class="sky" aria-hidden="true"><svg viewBox="0 0 500 155" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="14" y="23" width="24" height="3" fill="#fff9e8"/><rect x="18" y="20" width="16" height="3" fill="#fff9e8"/><rect x="24" y="18" width="6" height="2" fill="#fff9e8"/><rect x="39" y="24" width="4" height="2" fill="#fff9e8"/><rect x="466" y="11" width="24" height="3" fill="#fff9e8"/><rect x="470" y="8" width="16" height="3" fill="#fff9e8"/><rect x="476" y="6" width="6" height="2" fill="#fff9e8"/><rect x="491" y="12" width="4" height="2" fill="#fff9e8"/><rect x="182" y="115" width="24" height="3" fill="#fff9e8"/><rect x="186" y="112" width="16" height="3" fill="#fff9e8"/><rect x="192" y="110" width="6" height="2" fill="#fff9e8"/><rect x="207" y="116" width="4" height="2" fill="#fff9e8"/><rect x="390" y="132" width="24" height="3" fill="#fff9e8"/><rect x="394" y="129" width="16" height="3" fill="#fff9e8"/><rect x="400" y="127" width="6" height="2" fill="#fff9e8"/><rect x="415" y="133" width="4" height="2" fill="#fff9e8"/><rect x="35" y="102" width="24" height="3" fill="#fff9e8"/><rect x="39" y="99" width="16" height="3" fill="#fff9e8"/><rect x="45" y="97" width="6" height="2" fill="#fff9e8"/><rect x="60" y="103" width="4" height="2" fill="#fff9e8"/><rect x="33" y="48" width="7" height="1" fill="#f9ae58"/><rect x="36" y="45" width="1" height="7" fill="#f9ae58"/><rect x="35" y="47" width="3" height="3" fill="#f9ae58"/><rect x="172" y="21" width="7" height="1" fill="#f9ae58"/><rect x="175" y="18" width="1" height="7" fill="#f9ae58"/><rect x="174" y="20" width="3" height="3" fill="#f9ae58"/><rect x="458" y="106" width="7" height="1" fill="#f9ae58"/><rect x="461" y="103" width="1" height="7" fill="#f9ae58"/><rect x="460" y="105" width="3" height="3" fill="#f9ae58"/><rect x="8" y="95" width="7" height="1" fill="#f9ae58"/><rect x="11" y="92" width="1" height="7" fill="#f9ae58"/><rect x="10" y="94" width="3" height="3" fill="#f9ae58"/><rect x="490" y="45" width="7" height="1" fill="#f9ae58"/><rect x="493" y="42" width="1" height="7" fill="#f9ae58"/><rect x="492" y="44" width="3" height="3" fill="#f9ae58"/><rect x="192" y="105" width="7" height="1" fill="#f9ae58"/><rect x="195" y="102" width="1" height="7" fill="#f9ae58"/><rect x="194" y="104" width="3" height="3" fill="#f9ae58"/><rect x="-10" y="140" width="8" height="15" fill="#ffd693"/><rect x="-8" y="137" width="4" height="3" fill="#ffd693"/><rect x="-7" y="133" width="1" height="5" fill="#ffd693"/><rect x="-8" y="142" width="2" height="2" fill="#ffe7ad"/><rect x="-8" y="146" width="2" height="2" fill="#ffe7ad"/><rect x="0" y="133" width="19" height="22" fill="#ffd693"/><rect x="19" y="136" width="17" height="19" fill="#ffd693"/><rect x="21" y="142" width="2" height="2" fill="#ffe7ad"/><rect x="21" y="146" width="2" height="2" fill="#ffe7ad"/><rect x="25" y="138" width="2" height="2" fill="#ffe7ad"/><rect x="25" y="142" width="2" height="2" fill="#ffe7ad"/><rect x="25" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="29" y="138" width="2" height="2" fill="#ffe7ad"/><rect x="29" y="146" width="2" height="2" fill="#ffe7ad"/><rect x="29" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="33" y="142" width="2" height="2" fill="#ffe7ad"/><rect x="33" y="146" width="2" height="2" fill="#ffe7ad"/><rect x="36" y="149" width="15" height="6" fill="#ffd693"/><rect x="38" y="146" width="7" height="3" fill="#ffd693"/><rect x="39" y="142" width="1" height="5" fill="#ffd693"/><rect x="51" y="152" width="13" height="3" fill="#ffd693"/><rect x="66" y="145" width="11" height="10" fill="#ffd693"/><rect x="77" y="148" width="9" height="7" fill="#ffd693"/><rect x="79" y="145" width="4" height="3" fill="#ffd693"/><rect x="80" y="141" width="1" height="5" fill="#ffd693"/><rect x="79" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="83" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="86" y="151" width="20" height="4" fill="#ffd693"/><rect x="106" y="144" width="18" height="11" fill="#ffd693"/><rect x="108" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="112" y="146" width="2" height="2" fill="#ffe7ad"/><rect x="112" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="116" y="146" width="2" height="2" fill="#ffe7ad"/><rect x="120" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="126" y="147" width="16" height="8" fill="#ffd693"/><rect x="128" y="144" width="8" height="3" fill="#ffd693"/><rect x="129" y="140" width="1" height="5" fill="#ffd693"/><rect x="142" y="150" width="14" height="5" fill="#ffd693"/><rect x="144" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="152" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="156" y="143" width="12" height="12" fill="#ffd693"/><rect x="168" y="146" width="10" height="9" fill="#ffd693"/><rect x="170" y="143" width="5" height="3" fill="#ffd693"/><rect x="171" y="139" width="1" height="5" fill="#ffd693"/><rect x="170" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="170" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="174" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="180" y="143" width="8" height="12" fill="#ffd693"/><rect x="188" y="146" width="19" height="9" fill="#ffd693"/><rect x="190" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="194" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="194" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="198" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="202" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="207" y="139" width="17" height="16" fill="#ffd693"/><rect x="209" y="136" width="8" height="3" fill="#ffd693"/><rect x="210" y="132" width="1" height="5" fill="#ffd693"/><rect x="224" y="142" width="15" height="13" fill="#ffd693"/><rect x="226" y="144" width="2" height="2" fill="#ffe7ad"/><rect x="226" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="230" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="230" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="234" y="144" width="2" height="2" fill="#ffe7ad"/><rect x="234" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="241" y="145" width="13" height="10" fill="#ffd693"/><rect x="254" y="138" width="11" height="17" fill="#ffd693"/><rect x="256" y="135" width="5" height="3" fill="#ffd693"/><rect x="257" y="131" width="1" height="5" fill="#ffd693"/><rect x="256" y="140" width="2" height="2" fill="#ffe7ad"/><rect x="256" y="144" width="2" height="2" fill="#ffe7ad"/><rect x="256" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="260" y="140" width="2" height="2" fill="#ffe7ad"/><rect x="260" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="260" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="265" y="141" width="9" height="14" fill="#ffd693"/><rect x="274" y="144" width="20" height="11" fill="#ffd693"/><rect x="276" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="280" y="146" width="2" height="2" fill="#ffe7ad"/><rect x="280" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="284" y="146" width="2" height="2" fill="#ffe7ad"/><rect x="288" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="296" y="137" width="18" height="18" fill="#ffd693"/><rect x="298" y="134" width="9" height="3" fill="#ffd693"/><rect x="299" y="130" width="1" height="5" fill="#ffd693"/><rect x="314" y="140" width="16" height="15" fill="#ffd693"/><rect x="316" y="142" width="2" height="2" fill="#ffe7ad"/><rect x="316" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="320" y="146" width="2" height="2" fill="#ffe7ad"/><rect x="320" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="324" y="142" width="2" height="2" fill="#ffe7ad"/><rect x="324" y="146" width="2" height="2" fill="#ffe7ad"/><rect x="330" y="143" width="14" height="12" fill="#ffd693"/><rect x="344" y="146" width="12" height="9" fill="#ffd693"/><rect x="346" y="143" width="6" height="3" fill="#ffd693"/><rect x="347" y="139" width="1" height="5" fill="#ffd693"/><rect x="346" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="346" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="350" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="358" y="139" width="10" height="16" fill="#ffd693"/><rect x="368" y="142" width="8" height="13" fill="#ffd693"/><rect x="370" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="370" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="376" y="145" width="19" height="10" fill="#ffd693"/><rect x="378" y="142" width="9" height="3" fill="#ffd693"/><rect x="379" y="138" width="1" height="5" fill="#ffd693"/><rect x="395" y="138" width="17" height="17" fill="#ffd693"/><rect x="397" y="140" width="2" height="2" fill="#ffe7ad"/><rect x="397" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="397" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="401" y="144" width="2" height="2" fill="#ffe7ad"/><rect x="401" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="405" y="140" width="2" height="2" fill="#ffe7ad"/><rect x="405" y="144" width="2" height="2" fill="#ffe7ad"/><rect x="405" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="409" y="140" width="2" height="2" fill="#ffe7ad"/><rect x="409" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="409" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="414" y="141" width="15" height="14" fill="#ffd693"/><rect x="429" y="144" width="13" height="11" fill="#ffd693"/><rect x="431" y="141" width="6" height="3" fill="#ffd693"/><rect x="432" y="137" width="1" height="5" fill="#ffd693"/><rect x="431" y="146" width="2" height="2" fill="#ffe7ad"/><rect x="431" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="435" y="146" width="2" height="2" fill="#ffe7ad"/><rect x="439" y="150" width="2" height="2" fill="#ffe7ad"/><rect x="442" y="137" width="11" height="18" fill="#ffd693"/><rect x="453" y="146" width="9" height="9" fill="#ffd693"/><rect x="455" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="459" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="459" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="464" y="139" width="20" height="16" fill="#ffd693"/><rect x="466" y="136" width="10" height="3" fill="#ffd693"/><rect x="467" y="132" width="1" height="5" fill="#ffd693"/><rect x="484" y="142" width="18" height="13" fill="#ffd693"/><rect x="486" y="144" width="2" height="2" fill="#ffe7ad"/><rect x="486" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="490" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="490" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="494" y="144" width="2" height="2" fill="#ffe7ad"/><rect x="494" y="148" width="2" height="2" fill="#ffe7ad"/><rect x="498" y="144" width="2" height="2" fill="#ffe7ad"/><rect x="498" y="152" width="2" height="2" fill="#ffe7ad"/><rect x="-10" y="143" width="11" height="12" fill="#f5ba71"/><rect x="-8" y="140" width="5" height="3" fill="#f5ba71"/><rect x="-7" y="136" width="1" height="5" fill="#f5ba71"/><rect x="-8" y="145" width="2" height="2" fill="#ffdf9f"/><rect x="-8" y="149" width="2" height="2" fill="#ffdf9f"/><rect x="-4" y="145" width="2" height="2" fill="#ffdf9f"/><rect x="-4" y="153" width="2" height="2" fill="#ffdf9f"/><rect x="3" y="145" width="9" height="10" fill="#f5ba71"/><rect x="12" y="147" width="20" height="8" fill="#f5ba71"/><rect x="14" y="153" width="2" height="2" fill="#ffdf9f"/><rect x="18" y="149" width="2" height="2" fill="#ffdf9f"/><rect x="18" y="153" width="2" height="2" fill="#ffdf9f"/><rect x="22" y="149" width="2" height="2" fill="#ffdf9f"/><rect x="26" y="153" width="2" height="2" fill="#ffdf9f"/><rect x="32" y="149" width="18" height="6" fill="#f5ba71"/><rect x="34" y="146" width="9" height="3" fill="#f5ba71"/><rect x="35" y="142" width="1" height="5" fill="#f5ba71"/><rect x="50" y="151" width="16" height="4" fill="#f5ba71"/><rect x="52" y="153" width="2" height="2" fill="#ffdf9f"/><rect x="60" y="153" width="2" height="2" fill="#ffdf9f"/><rect x="68" y="153" width="14" height="2" fill="#f5ba71"/><rect x="82" y="148" width="12" height="7" fill="#f5ba71"/><rect x="84" y="145" width="6" height="3" fill="#f5ba71"/><rect x="85" y="141" width="1" height="5" fill="#f5ba71"/><rect x="84" y="150" width="2" height="2" fill="#ffdf9f"/><rect x="88" y="150" width="2" height="2" fill="#ffdf9f"/><rect x="94" y="150" width="10" height="5" fill="#f5ba71"/><rect x="104" y="152" width="8" height="3" fill="#f5ba71"/><rect x="114" y="147" width="19" height="8" fill="#f5ba71"/><rect x="116" y="144" width="9" height="3" fill="#f5ba71"/><rect x="117" y="140" width="1" height="5" fill="#f5ba71"/><rect x="133" y="149" width="17" height="6" fill="#f5ba71"/><rect x="135" y="151" width="2" height="2" fill="#ffdf9f"/><rect x="143" y="151" width="2" height="2" fill="#ffdf9f"/><rect x="147" y="151" width="2" height="2" fill="#ffdf9f"/><rect x="150" y="151" width="15" height="4" fill="#f5ba71"/><rect x="165" y="153" width="13" height="2" fill="#f5ba71"/><rect x="167" y="150" width="6" height="3" fill="#f5ba71"/><rect x="168" y="146" width="1" height="5" fill="#f5ba71"/><rect x="180" y="145" width="11" height="10" fill="#f5ba71"/><rect x="191" y="147" width="9" height="8" fill="#f5ba71"/><rect x="193" y="153" width="2" height="2" fill="#ffdf9f"/><rect x="197" y="149" width="2" height="2" fill="#ffdf9f"/><rect x="197" y="153" width="2" height="2" fill="#ffdf9f"/><rect x="200" y="149" width="20" height="6" fill="#f5ba71"/><rect x="202" y="146" width="10" height="3" fill="#f5ba71"/><rect x="203" y="142" width="1" height="5" fill="#f5ba71"/><rect x="220" y="144" width="18" height="11" fill="#f5ba71"/><rect x="222" y="146" width="2" height="2" fill="#ffdf9f"/><rect x="226" y="150" width="2" height="2" fill="#ffdf9f"/><rect x="230" y="146" width="2" height="2" fill="#ffdf9f"/><rect x="230" y="150" width="2" height="2" fill="#ffdf9f"/><rect x="234" y="146" width="2" height="2" fill="#ffdf9f"/><rect x="240" y="146" width="16" height="9" fill="#f5ba71"/><rect x="256" y="148" width="14" height="7" fill="#f5ba71"/><rect x="258" y="145" width="7" height="3" fill="#f5ba71"/><rect x="259" y="141" width="1" height="5" fill="#f5ba71"/><rect x="258" y="150" width="2" height="2" fill="#ffdf9f"/><rect x="262" y="150" width="2" height="2" fill="#ffdf9f"/><rect x="270" y="143" width="12" height="12" fill="#f5ba71"/><rect x="282" y="145" width="10" height="10" fill="#f5ba71"/><rect x="284" y="151" width="2" height="2" fill="#ffdf9f"/><rect x="288" y="147" width="2" height="2" fill="#ffdf9f"/><rect x="288" y="151" width="2" height="2" fill="#ffdf9f"/><rect x="294" y="147" width="8" height="8" fill="#f5ba71"/><rect x="296" y="144" width="4" height="3" fill="#f5ba71"/><rect x="297" y="140" width="1" height="5" fill="#f5ba71"/><rect x="302" y="149" width="19" height="6" fill="#f5ba71"/><rect x="304" y="151" width="2" height="2" fill="#ffdf9f"/><rect x="312" y="151" width="2" height="2" fill="#ffdf9f"/><rect x="316" y="151" width="2" height="2" fill="#ffdf9f"/><rect x="321" y="145" width="17" height="10" fill="#f5ba71"/><rect x="338" y="147" width="15" height="8" fill="#f5ba71"/><rect x="340" y="144" width="7" height="3" fill="#f5ba71"/><rect x="341" y="140" width="1" height="5" fill="#f5ba71"/><rect x="340" y="149" width="2" height="2" fill="#ffdf9f"/><rect x="340" y="153" width="2" height="2" fill="#ffdf9f"/><rect x="344" y="149" width="2" height="2" fill="#ffdf9f"/><rect x="348" y="153" width="2" height="2" fill="#ffdf9f"/><rect x="355" y="149" width="13" height="6" fill="#f5ba71"/><rect x="368" y="144" width="11" height="11" fill="#f5ba71"/><rect x="370" y="150" width="2" height="2" fill="#ffdf9f"/><rect x="374" y="146" width="2" height="2" fill="#ffdf9f"/><rect x="374" y="150" width="2" height="2" fill="#ffdf9f"/><rect x="379" y="146" width="9" height="9" fill="#f5ba71"/><rect x="381" y="143" width="4" height="3" fill="#f5ba71"/><rect x="382" y="139" width="1" height="5" fill="#f5ba71"/><rect x="388" y="148" width="20" height="7" fill="#f5ba71"/><rect x="390" y="150" width="2" height="2" fill="#ffdf9f"/><rect x="398" y="150" width="2" height="2" fill="#ffdf9f"/><rect x="402" y="150" width="2" height="2" fill="#ffdf9f"/><rect x="410" y="143" width="18" height="12" fill="#f5ba71"/><rect x="428" y="145" width="16" height="10" fill="#f5ba71"/><rect x="430" y="142" width="8" height="3" fill="#f5ba71"/><rect x="431" y="138" width="1" height="5" fill="#f5ba71"/><rect x="430" y="147" width="2" height="2" fill="#ffdf9f"/><rect x="430" y="151" width="2" height="2" fill="#ffdf9f"/><rect x="434" y="147" width="2" height="2" fill="#ffdf9f"/><rect x="438" y="151" width="2" height="2" fill="#ffdf9f"/><rect x="444" y="147" width="14" height="8" fill="#f5ba71"/><rect x="458" y="153" width="12" height="2" fill="#f5ba71"/><rect x="472" y="142" width="10" height="13" fill="#f5ba71"/><rect x="474" y="139" width="5" height="3" fill="#f5ba71"/><rect x="475" y="135" width="1" height="5" fill="#f5ba71"/><rect x="482" y="144" width="8" height="11" fill="#f5ba71"/><rect x="484" y="146" width="2" height="2" fill="#ffdf9f"/><rect x="490" y="146" width="19" height="9" fill="#f5ba71"/></svg></div>
     <div class="wrap feature">
       <div class="copy">
-        <div class="edition"><i></i> 在线试玩 <span>v0.4</span><b></b> 工位鱼塘</div>
+        <div class="edition"><i></i><span>v0.6</span><b></b>鱼塘站 · 工位大冒险</div>
         <h1 id="gameTitle">摸鱼公司<svg aria-hidden="true" viewBox="0 0 40 44"><path fill="#fd7940" d="M3 20V2h6v18zm10 3v-6h5v-6h6V6h7v6h-5v6h-6v5zm7 5h17v6H20z"/></svg></h1>
-        <p class="tagline">上班攒房租，摸鱼钓月亮鲸。</p>
-        <p class="intro">陪小猫小满度过四周职场生活。选一份工作，认识新搭档，趁主管没看见，再钓一竿。</p>
+        <p class="tagline">主管一转身，去拿甜甜圈！</p>
+        <p class="intro">小满第一天上班。去潮汐快运派车，还是到新叶设计印一张星夜？约上搭档，还能同屏接急件。</p>
       </div>
-      <div class="media" role="group" aria-label="游戏画面">
+      <div class="station">
+        <img src="./station.png" width="960" height="576" alt="月色下的鱼塘站，小满戴着黄耳机走过河边，快运货车正驶向夜市">
+      </div>
+      <div class="start">
+        <div class="actions">
+          <a class="btn primary" href="./fish6/"><svg aria-hidden="true"><use href="#play"/></svg>进入鱼塘站</a>
+          <a class="btn quick" href="./fish6/#stealth">玩一把 · 躲主管</a>
+        </div>
+        <p class="hint"><svg aria-hidden="true"><use href="#star"/></svg>躲开红纹，拿到甜甜圈就往蓝桌走。</p>
+      </div>
+    </div>
+  </section>
+  <section id="modes" class="wrap" aria-labelledby="modeTitle">
+    <div class="section-head"><h2 id="modeTitle"><svg aria-hidden="true"><use href="#pad"/></svg>选个玩法</h2><div></div><a href="./fish6/#career">职场人生 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="tickets">
+      <a class="ticket" href="./fish6/#routes">
+        <svg class="pixel" aria-hidden="true" viewBox="0 0 48 34"><use href="#van"/></svg>
+        <strong>潮汐派车</strong><small>先取货，再拼单过桥</small>
+      </a>
+      <a class="ticket" href="./fish6/#press">
+        <svg class="pixel" aria-hidden="true" viewBox="0 0 48 34"><use href="#print-card"/></svg>
+        <strong>像素印坊</strong><small>转动印版，拼出星夜</small>
+      </a>
+      <a class="ticket" href="./fish6/#studio">
+        <svg class="pixel" aria-hidden="true" viewBox="0 0 48 34"><use href="#workshop"/></svg>
+        <strong>经营工作室</strong><small>排班接单，当八周老板</small>
+      </a>
+      <a class="ticket" href="./fish6/#duet">
+        <svg class="pixel" aria-hidden="true" viewBox="0 0 48 34"><use href="#duet"/></svg>
+        <strong>同屏双人</strong><small>用一台设备合作送急件</small>
+      </a>
+    </div>
+    <p class="local"><svg aria-hidden="true"><use href="#save"/></svg><span>新版进度保存在本机，与原版分开。工作室单独存档，若提示「仅本页」，离开前请导出。体验局和同屏双人不存档。</span></p>
+  </section>
+  <div id="feedback" class="wrap" tabindex="-1"></div>
+  <section id="legacy" class="wrap" aria-labelledby="legacyTitle">
+    <div class="legacy-intro">
+      <div class="old-copy">
+        <h2 id="legacyTitle"><span>v0.4 原版</span>工位鱼塘</h2>
+        <p>上班攒房租，摸鱼钓月亮鲸。下面三种玩法可继续本机的 v0.4 进度。</p>
+        <div class="actions">
+          <a class="btn primary" id="launch" href="./fish/"><svg aria-hidden="true"><use href="#play"/></svg><span>开始试玩</span></a>
+          <button data-open="guide" class="btn">原版怎么玩</button>
+        </div>
+        <p class="autosave" id="autosave"><svg aria-hidden="true"><use href="#save"/></svg><span>免登录 · 自动存档在此浏览器</span></p>
+      </div>
+      <div class="media" role="group" aria-label="v0.4 原版画面相册">
         <div class="screen">
           <canvas id="scene" width="360" height="180" aria-label="小满从工位钓起西瓜鲷" role="img"></canvas>
           <div class="deskbar">
@@ -234,17 +508,12 @@ dialog .actions{margin:18px 0}
           </div>
         </div>
       </div>
-      <div class="start">
-        <div class="actions">
-          <a class="btn primary" id="launch" href="./fish/"><svg><use href="#play"/></svg><span>开始试玩</span></a>
-          <button data-open="guide" class="btn">怎么玩</button>
-        </div>
-        <p class="autosave" id="autosave"><svg><use href="#save"/></svg><span>免登录 · 自动存档在此浏览器</span></p>
-      </div>
     </div>
-  </section>
-  <section id="modes" class="wrap">
-    <div class="section-head"><h2><svg><use href="#pad"/></svg>选个玩法</h2><div></div><button data-open="backups">管理存档 <svg><use href="#arrow"/></svg></button></div>
+    <div class="transfer">
+      <button class="btn" data-open="backups"><svg aria-hidden="true"><use href="#save"/></svg>原版存档</button>
+      <p>想带进度去新版？点「原版存档」导出 JSON，再到新版「职场人生」页面底部的「随身存档」导入。导入前请先备份新版进度。</p>
+      <a href="./fish6/#career">打开新版职场 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
     <div class="tiles">
       <a class="mode" href="./fish/" data-mode="career"><canvas width="80" height="64" aria-hidden="true"></canvas><strong>职场人生</strong><span>20 天 · 养成</span><small>面试、升职，也能跳槽</small><b>进入游戏</b></a>
       <a class="mode" href="./fish/#classic" data-mode="classic"><canvas width="80" height="64" aria-hidden="true"></canvas><strong>五天搬家</strong><span>5 天 · 经营</span><small>周五前攒够 ¥2,000</small><b>进入游戏</b></a>
@@ -252,11 +521,11 @@ dialog .actions{margin:18px 0}
     </div>
   </section>
 </main>
-<footer class="wrap"><span>© 2026 星火工坊</span><div><button data-open="about">关于工坊</button><button class="tiny-notes" data-open="notes">更新手记</button><a href="https://github.com/tangqianglong/starwork/issues" target="_blank" rel="noreferrer noopener" aria-label="试玩反馈，前往 GitHub 公开讨论">试玩反馈 ↗</a><button data-open="privacy">数据说明</button></div></footer>
+<footer class="wrap"><span>© 2026 星火工坊</span><div><button data-open="about">关于工坊</button><button class="tiny-notes" data-open="notes">更新手记</button><a href="#feedback">试玩反馈</a><button data-open="privacy">数据说明</button></div></footer>
 <dialog id="panel" aria-labelledby="dialogTitle">
   <div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="close" aria-label="关闭">×</button></div>
-  <section id="backups" hidden data-title="我的存档">
-    <p>同一浏览器下次打开就能继续。换设备前，请先导出文件，再到新设备导入。</p>
+  <section id="backups" hidden data-title="v0.4 原版存档">
+    <p>这里只管理 v0.4 的三种进度。迁移到 v0.6 时，请先在这里导出存档，再到新版职场人生底部导入。</p>
     <div id="slots"></div><p id="saveWarning" role="alert" hidden></p>
     <div class="actions">
       <button class="btn primary" id="export"><svg><use href="#down"/></svg>导出存档</button>
@@ -271,27 +540,29 @@ dialog .actions{margin:18px 0}
     <p role="status" id="message"></p>
     <p class="note">存档保存在本机，没有云同步。清除网站数据或结束无痕浏览可能丢失进度。存档文件只在本机读取。</p>
   </section>
-  <section id="guide" hidden data-title="第一天怎么玩">
+  <section id="guide" hidden data-title="v0.4 · 第一天怎么玩">
     <h3>选份工作</h3><p>从「职场人生」开始，先面试，再选公司。潮汐快运看重技能，新叶设计更在意合作。签约前别忘了谈薪。</p>
     <h3>上午协作，下午摸鱼</h3><p>晨会不占时间。每天有两格行动，和阿卷协作后再去「工位鱼塘」，他能替你挡一次水声。</p>
     <h3>决定何时收竿</h3><p>选左、中、右的鱼，响度到 6 会被抓。按 4 提前收竿，第三竿自动收。只有成功落袋的鱼才进图鉴。</p>
     <p class="note">只想玩几分钟？「五天搬家」和「90 秒挑战」有独立进度。三种玩法都支持点按和数字键。</p>
-    <a class="btn primary" href="./fish/">进入职场人生 <svg><use href="#arrow"/></svg></a>
+    <a class="btn primary" href="./fish/">进入原版职场人生 <svg><use href="#arrow"/></svg></a>
   </section>
   <section id="notes" hidden data-title="更新手记">
+    <h3>v0.6 · 鱼塘站</h3><p>点办公室里的挂牌地点，安排货车路线、亲手套印，或溜去茶水间。下班后还可以回家、查街区谜案、经营自己的工作室。</p>
+    <p>找个搭档共用一台设备，试试同屏双人。原版进度照旧保留，新版从鱼塘站进入。</p>
     <h3>v0.4 · 工位鱼塘</h3><p>小满的显示器里游进了六种鱼。把鱼带回工位吧，周三共享屏幕时就有好戏看了。</p>
     <p>下班翻日记，周五看阿卷写给你的回信。工坊首页现在可以导出和导入三种单机玩法的存档。</p>
     <h3>v0.3 · 夜班书车</h3><p>在工位接下五日短篇，跟阿卷一起把第一车书送到晚班工友手上。</p>
   </section>
   <section id="about" hidden data-title="关于星火工坊">
     <p>我们喜欢把生活里不起眼的小事做成游戏。第一作《摸鱼公司》从一张办公桌开始，桌上有工单、咖啡，还有一片能钓到鲸的海。</p>
-    <p>这次开放三种单机玩法。双人「周五急件」仍在测试，暂未开放在线联机。</p>
+    <p>新版支持两人在同一台设备上合作。也欢迎你玩过后自愿捎句话，告诉我们哪一刻想再玩一局，或是哪一步卡住了。</p>
   </section>
   <section id="privacy" hidden data-title="数据说明">
     <p>无需注册。游戏把行动、偏好和诊断记录保存在当前浏览器，不把玩家进度发送到工坊。共用设备上的其他使用者也可能看到本机存档。</p>
-    <p>存档文件包含三个单机玩法中已保存的游戏进度与游戏内成绩，不含诊断日志。游戏设置中的「导出 JSON」仅用于诊断，不能当作存档导入。</p>
+    <p>原版存档文件包含三个单机玩法中已保存的游戏进度与游戏内成绩，不含诊断日志。游戏设置中的「导出 JSON」仅用于诊断，不能当作存档导入。</p>
     <p>换浏览器、换网址或从离线文件改到官网时，存档不会自动跟随。清除网站数据前请导出存档，避免丢失。</p>
-    <p class="note">网站由 GitHub Pages 托管。试玩反馈会打开 GitHub 公开讨论，请不要贴存档文件、日志或个人信息。</p>
+    <p class="note">网站由 GitHub Pages 托管。填写反馈时只在本页生成文字。打开 GitHub 后需自行粘贴，提交后公开。请勿附上存档、日志或个人信息。</p>
   </section>
 </dialog>
 <noscript>请启用 JavaScript 再打开游戏。</noscript>
@@ -3553,7 +3824,9 @@ var StudioModes = (function () {
   return {draw:draw};
 })();
 
-/* 单机存档随身带。只访问三种模式的五个进度槽，不打开会写诊断的游戏实例。 */
+/* v0.4 随身存档。玩家能先核对旧进度、文件与最佳成绩，再选择取消或覆盖。
+   同一批五槽原文生成摘要和写入计划。导出、预览、确认发现变化就停下，保留新进度。
+   不打开会写诊断的游戏实例，不添加跨页面恢复键。 */
 var StarSave=(function(){
   'use strict';
   var format='starwork.fish-company', version=1, limit=256*1024;
@@ -3642,16 +3915,27 @@ var StarSave=(function(){
     }catch(e){ /* 不向页面传回异常的原文。 */ }
     fail(unavailable);
   }
-  function local(mode,raw){
+  function local(mode,raw,summary){
     if(!raw || raw.length>(mode==='rush'?48000:24000))return null;
-    try{return decode(mode,JSON.parse(raw),raw);}
-    catch(e){return null;}
+    var row;
+    try{row=JSON.parse(raw);return decode(mode,row,raw);}
+    catch(e){
+      // 搬家入口独立保留有效的最佳记录。局面即使损坏，覆盖前也要说明这项损失。
+      if(summary && mode==='classic' && object(row) && classicBest(row.best))summary.classicBest=row.best;
+      return null;
+    }
+  }
+  function stable(storage,items){
+    items.forEach(function(item){
+      if(get(storage,item.key)!==item.before)fail(stale);
+    });
   }
   function read(storage,tolerant){
-    var modes={}, summary=empty(), broken=false, denied=false;
+    var modes={}, summary=empty(), broken=false, denied=false, groups={}, items=[];
     names.forEach(function(mode){
-      var best=null, issue='';
-      slots[mode].forEach(function(key){
+      var best=null, issue='', group={rows:[],active:-1,highest:-1};
+      groups[mode]=group;
+      slots[mode].forEach(function(key,i){
         var raw;
         try{raw=get(storage,key);}
         catch(e){
@@ -3659,14 +3943,23 @@ var StarSave=(function(){
           denied=true;issue='读取受限';
           return;
         }
+        var item={key:key,mode:mode,before:raw,done:false};
+        items.push(item);
+        group.rows.push(item);
         if(raw===null)return;
-        var rec=local(mode,raw);
+        var rec=local(mode,raw,summary);
         if(!rec){broken=true;issue=issue||'无法恢复';}
-        else if(!best || rec.seq>best.seq)best=rec; // 平局沿用 v0.4 的 A 槽。
+        else if(rec.seq>group.highest){ // 平局沿用 v0.4 的 A 槽。
+          best=rec;group.highest=rec.seq;group.active=i;
+        }
       });
       if(best){
         modes[mode]=best.data;
         summary[mode]=best.summary;
+        if(issue){
+          if(!summary.fallback)summary.fallback={};
+          summary.fallback[mode]=issue;
+        }
       }else if(issue){
         if(!summary.issues)summary.issues={};
         summary.issues[mode]=issue;
@@ -3674,14 +3967,43 @@ var StarSave=(function(){
     });
     if(denied)summary.warning=unavailable;
     else if(broken)summary.warning='部分存档损坏或版本不兼容，仅显示可恢复的进度。';
-    return {summary:summary,modes:modes};
+    return {summary:summary,modes:modes,groups:groups,items:items};
   }
-  function inspect(storage){return read(storage,true).summary;}
-  function exportText(storage){
-    var modes=read(storage,false).modes;
-    if(!Object.keys(modes).length)fail('本机暂无可导出的进度，请先进入游戏游玩。');
-    return JSON.stringify({format:format,version:version,modes:modes});
+  function inspect(storage){
+    var snapshot=read(storage,true);
+    try{stable(storage,snapshot.items);}
+    catch(e){
+      var view=empty();
+      view.warning=e.message;
+      view.issues={};
+      names.forEach(function(mode){view.issues[mode]=e.message===stale?'待刷新核对':'读取受限';});
+      return view;
+    }
+    return snapshot.summary;
   }
+  // 保留 inspect / preview 的摘要接口。仅给核对面板补上重放后实际采用的成绩和步数。
+  function details(snapshot){
+    var view=JSON.parse(JSON.stringify(snapshot.summary));
+    Object.keys(snapshot.modes).forEach(function(mode){
+      var row=view[mode], data=snapshot.modes[mode];
+      row.rev=mode==='classic'?data.state.rev:data.rev;
+      if(mode==='classic')row.best=data.best;
+      if(mode==='rush'){
+        row.best={clock:data.best.clock,rounds:data.best.rounds};
+        row.assist=data.assist;
+        row.elapsed=data.elapsed;
+      }
+    });
+    return view;
+  }
+  function backup(storage){
+    var snapshot=read(storage,false), modes=snapshot.modes;
+    if(!Object.keys(modes).length)fail(snapshot.summary.warning||'本机暂无可导出的进度，请先进入游戏游玩。');
+    var file={text:JSON.stringify({format:format,version:version,modes:modes}),summary:details(snapshot)};
+    stable(storage,snapshot.items);
+    return file;
+  }
+  function exportText(storage){return backup(storage).text;}
 
   function parse(text){
     if(typeof text!=='string' || !text.length)fail(invalid);
@@ -3727,7 +4049,7 @@ var StarSave=(function(){
     }
     return restored;
   }
-  function commit(storage,plan){
+  function commit(storage,plan,items){
     var touched=[], changed=false;
     function verify(item){
       if(get(storage,item.key)!==(item.done?item.after:item.before)){
@@ -3735,7 +4057,7 @@ var StarSave=(function(){
         fail(stale);
       }
     }
-    plan.forEach(verify);
+    items.forEach(verify);
     try{
       // 新增的槽在撤销时必须能删除。缺少这项能力时先保留原状。
       if(plan.some(function(item){return item.before===null;}) && typeof storage.removeItem!=='function')fail(unavailable);
@@ -3745,43 +4067,40 @@ var StarSave=(function(){
         touched.push(item);
         storage.setItem(item.key,item.after);
         item.done=true;
-        plan.forEach(verify);
+        items.forEach(verify);
       });
       // 除逐槽原文回读外，再用 v0.4 的恢复规则复查实际存入的进度。
       plan.forEach(function(item){
         var rec=local(item.mode,get(storage,item.key));
         if(!rec || nativeText(item.mode,rec.data,rec.seq)!==item.after)fail(invalid);
       });
-      plan.forEach(verify);
+      items.forEach(verify);
     }catch(e){
       if(!rollback(storage,touched))fail('导入中断，部分存档未能还原。请刷新并检查本机进度。');
       fail(changed?stale:'导入失败，已保留原进度。请检查浏览器存储空间和权限。');
     }
   }
   function prepare(storage,text){
-    var file=parse(text), plan=[], used=false;
+    var file=parse(text), snapshot=read(storage,false), plan=[], used=false;
     names.forEach(function(mode){
       if(!own(file.modes,mode))return;
-      var data=file.modes[mode], highest=-1, active=-1;
-      var group=slots[mode].map(function(key,i){
-        var before=get(storage,key), rec=local(mode,before);
-        if(rec && rec.seq>highest){highest=rec.seq;active=i;}
-        return {key:key,mode:mode,before:before,done:false};
-      });
+      var data=file.modes[mode], group=snapshot.groups[mode];
       // 先写非活动槽。两个槽都恢复为确认过的进度，不让原局从备份复活。
-      if(active===0)group.reverse();
-      var seq=Math.max(1,data.rev||0,highest+1);
+      if(group.active===0)group.rows.reverse();
+      var seq=Math.max(1,data.rev||0,group.highest+1);
       if(seq>=1e12)seq=Math.max(1,data.rev||0);
       var after=nativeText(mode,data,seq);
-      group.forEach(function(item){item.after=after;plan.push(item);});
+      group.rows.forEach(function(item){item.after=after;plan.push(item);});
     });
-    return {summary:file.summary,apply:function(){
+    var before=details(snapshot), incoming=details(file);
+    stable(storage,snapshot.items);
+    return {summary:file.summary,before:before,incoming:incoming,apply:function(){
       if(used)fail('本次确认已失效，请重新预览存档。');
       used=true;
-      commit(storage,plan);
+      commit(storage,plan,snapshot.items);
     }};
   }
-  return {inspect:inspect,exportText:exportText,preview:preview,prepare:prepare};
+  return {inspect:inspect,backup:backup,exportText:exportText,preview:preview,prepare:prepare};
 })();
 
 (function(){
@@ -3792,24 +4111,59 @@ var StarSave=(function(){
   function on(id,fn){el(id).addEventListener('click',fn);}
   var store;
   try{store=window.localStorage;}catch(err){store=null;}
-  var panel=el('panel'), lastKey='starwork:fish:last', openTab='', generation=0, prepared=null;
+  var panel=el('panel'), lastKey='starwork:fish:last', openTab='', generation=0, prepared=null, reading=false;
   var names={career:'职场人生',classic:'五天搬家',rush:'90 秒挑战'};
   var pages={career:'./fish/',classic:'./fish/#classic',rush:'./fish/#rush'};
   var modes=Object.keys(names);
+  var intro=el('backups').querySelector('p');
+  if(intro)text(intro,intro.textContent+' 此处不会自动读取新版进度。一次只开一个页面，先备份本机存档再导入。');
+  el('apply').setAttribute('aria-describedby','incoming impact');
   function line(key,row){
     if(!row)return '还没开始';
     var amount=key==='rush'?row.score+' 分':'第 '+row.day+' 天 · ¥'+String(row.cash).replace(/\B(?=(\d{3})+(?!\d))/g,',');
     return (row.ended?'已结算 · ':'')+amount;
   }
-  function rows(dest,data,preview){
+  function progress(key,data){
+    if(data.issues && data.issues[key])return data.issues[key];
+    var row=data[key], label=line(key,row);
+    if(!row)return label;
+    if(key==='rush')label+=(row.assist?' · 12 题':' · 限时已用 '+row.elapsed/1000+' 秒');
+    label+=row.rev?' · 第 '+row.rev+' 步':' · 尚未行动';
+    if(data.fallback && data.fallback[key])label+='（仅一份可恢复）';
+    return label;
+  }
+  function impact(plan){
+    var after=plan.incoming, before=plan.before, scores=[];
+    function change(mode,label,kind){
+      function best(data){
+        var row=data[mode];
+        if(mode==='classic' && data.classicBest)return '¥'+data.classicBest;
+        if(!row)return data.issues && data.issues[mode]?'无法恢复':'暂无';
+        return kind?row.best[kind]+' 分':'¥'+row.best;
+      }
+      scores.push(label+'最佳 '+best(before)+' → '+best(after));
+    }
+    if(after.classic)change('classic','搬家');
+    if(after.rush){
+      change('rush','限时','clock');
+      change('rush','12 题','rounds');
+    }
+    return (scores.length?'最佳成绩也会替换。'+scores.join('，')+'。':'')+'导入期间请勿关闭或刷新本页。';
+  }
+  function rows(dest,data,before){
     var box=el(dest);text(box,'');
     modes.forEach(function(key){
       var row=data[key];
-      if(preview && !row)return;
+      if(before && !row)return;
       var div=document.createElement('div'), name=document.createElement('strong'), info=document.createElement('span');
-      div.className='row';text(name,names[key]);text(info,(data.issues && data.issues[key]) || line(key,row));
-      div.appendChild(name);div.appendChild(info);
-      if(!preview && row){
+      div.className='row';text(name,names[key]);div.appendChild(name);
+      if(before){
+        var old=document.createElement('span');
+        text(old,'本机 · '+progress(key,before));div.appendChild(old);
+        text(info,'文件 · '+progress(key,data));
+      }else text(info,(data.issues && data.issues[key]) || line(key,row));
+      div.appendChild(info);
+      if(!before && row){
         var a=document.createElement('a');a.href=pages[key];
         text(a,row.ended?'查看':'继续');a.setAttribute('aria-label',a.textContent+names[key]);
         div.appendChild(a);
@@ -3821,8 +4175,9 @@ var StarSave=(function(){
     text(el('message'),msg);
     el('message').className=error?'error':'';
   }
-  function refresh(){
-    var data=StarSave.inspect(store), recent='';
+  function refresh(data){
+    data=data||StarSave.inspect(store);
+    var recent='';
     try{recent=store.getItem(lastKey);}catch(e){}
     var exists=modes.filter(function(key){return !!data[key];});
     var playing=exists.filter(function(key){return !data[key].ended;});
@@ -3831,7 +4186,7 @@ var StarSave=(function(){
     el('launch').href=pages[key||'career'];
     text(el('launch').querySelector('span'),!key?'开始试玩':data[key].ended?'查看结算':'继续游戏');
     var tip=el('autosave');
-    text(tip.querySelector('span'),data.warning || (key?names[key]+' · '+line(key,data[key]):'免登录 · 自动存档在此浏览器'));
+    text(tip.querySelector('span'),'原版 v0.4 · '+(data.warning || (key?names[key]+' · '+line(key,data[key]):'免登录 · 自动存档在此浏览器')));
     tip.classList.toggle('warn',!!data.warning);
     all('[data-mode]',function(a){
       var k=a.getAttribute('data-mode'), row=data[k];
@@ -3839,13 +4194,19 @@ var StarSave=(function(){
     });
     rows('slots',data,false);
     el('export').disabled=!exists.length;
-    text(el('saveWarning'),data.warning);
+    var warnings=[];
+    modes.forEach(function(k){
+      if(k==='classic' && data.classicBest)warnings.push('搬家进度无法恢复，最佳 ¥'+data.classicBest+' 仍在本机，无法单独导出。');
+      else if(data.issues && data.issues[k])warnings.push(names[k]+data.issues[k]+'，无法导出。');
+      if(data.fallback && data.fallback[k])warnings.push(names[k]+'有一份记录'+data.fallback[k]+'，当前显示可恢复的进度。');
+    });
+    text(el('saveWarning'),warnings.join('')||data.warning);
     el('saveWarning').hidden=!data.warning;
   }
   function resetPreview(){
-    generation++;prepared=null;
+    generation++;prepared=null;reading=false;
     el('confirm').hidden=true;el('import').disabled=false;
-    el('file').value='';text(el('incoming'),'');note('',false);
+    el('file').value='';text(el('incoming'),'');text(el('impact'),'');note('',false);
   }
   function show(id){
     if(panel.open)return;
@@ -3869,43 +4230,60 @@ var StarSave=(function(){
     if(location.hash==='#saves')history.replaceState(null,'',location.pathname+location.search);
   });
   on('export',function(){
-    var data;
-    try{data=StarSave.exportText(store);}catch(e){note(e.message,true);return;}
+    resetPreview();
+    var file;
+    try{file=StarSave.backup(store);}catch(e){refresh();note(e.message,true);return;}
+    var url,a;
     try{
-      var a=document.createElement('a'), url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
-      a.download='starwork-fish-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
-      a.href=url;document.body.appendChild(a);a.click();a.remove();
-      window.setTimeout(function(){URL.revokeObjectURL(url);},30000);
-      var saved=Object.keys(JSON.parse(data).modes).map(function(k){return names[k];});
-      note('本次导出包含'+saved.join('、')+'。请在下载列表中确认文件已保存。',false);
-    }catch(e){note('当前浏览器无法下载文件。请允许此站点下载后再试。',true);}
+      a=document.createElement('a');
+      url=URL.createObjectURL(new Blob([file.text],{type:'application/json'}));
+      a.download='starwork-fish-v04-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+      a.setAttribute('href',url);document.body.appendChild(a);a.click();
+    }catch(e){note('当前浏览器无法下载文件。请允许此站点下载后再试。',true);return;}
+    finally{
+      if(a)a.remove();
+      if(url)window.setTimeout(function(){URL.revokeObjectURL(url);},30000);
+    }
+    refresh(file.summary);
+    var saved=modes.filter(function(k){return !!file.summary[k];}).map(function(k){return names[k];});
+    note('已请求下载 v0.4 原版存档，包含'+saved.join('、')+'。'+
+      (file.summary.warning?'部分进度无法备份，请查看上方提示。':'')+'请在下载列表中确认文件已保存。',!!file.summary.warning);
   });
   on('import',function(){resetPreview();el('file').click();});
   el('file').addEventListener('change',function(){
-    var file=this.files[0], token=++generation;
-    if(!file)return;
+    var file=this.files && this.files[0], reader;
+    resetPreview();
+    var token=generation;
+    if(!file || openTab!=='backups' || !panel.open)return;
     if(file.size>262144){note('文件太大。请选择不超过 256 KiB 的存档。',true);return;}
-    var reader=new FileReader();
+    function current(){return token===generation && openTab==='backups' && panel.open;}
+    function readFailed(){
+      if(!current())return;
+      resetPreview();note('读取失败，请重新选择文件。',true);
+    }
+    try{reader=new FileReader();}catch(e){readFailed();return;}
     reader.onload=function(){
-      if(token!==generation || openTab!=='backups')return;
+      if(!current())return;
+      reading=false;
+      var plan;
       try{
-        prepared=StarSave.prepare(store,reader.result);
-        rows('incoming',prepared.summary,true);
-        var incoming=JSON.parse(reader.result).modes, scores=[];
-        if(incoming.classic)scores.push('搬家最佳 ¥'+incoming.classic.best);
-        if(incoming.rush)scores.push('挑战最佳 '+incoming.rush.best.clock+' 分（限时）、'+incoming.rush.best.rounds+' 分（不限时）');
-        text(el('impact'),scores.length?'最佳成绩也将被替换。导入后为'+scores.join('，')+'。':'');
-        note('',false);el('confirm').hidden=false;el('import').disabled=true;
-        el('cancel').focus({preventScroll:true});
-        el('confirm').scrollIntoView({block:'nearest'});
-      }catch(e){note(e.message,true);}
+        plan=StarSave.prepare(store,reader.result);
+      }catch(e){resetPreview();refresh();note(e.message,true);return;}
+      refresh(plan.before);
+      rows('incoming',plan.incoming,plan.before);
+      text(el('impact'),impact(plan));
+      prepared=plan;generation++;
+      note('',false);el('confirm').hidden=false;el('import').disabled=true;
+      el('cancel').focus({preventScroll:true});
+      el('confirm').scrollIntoView({block:'nearest'});
     };
-    reader.onerror=function(){if(token===generation)note('读取失败，请重新选择文件。',true);};
-    reader.readAsText(file);
+    reader.onerror=reader.onabort=readFailed;
+    reading=true;
+    try{reader.readAsText(file);}catch(e){readFailed();}
   });
   on('cancel',function(){resetPreview();el('import').focus();});
   on('apply',function(){
-    if(!prepared)return;
+    if(!prepared || !panel.open || openTab!=='backups' || el('confirm').hidden)return;
     var error='';
     try{prepared.apply();}catch(e){error=e.message;}
     resetPreview();refresh();
@@ -3914,7 +4292,7 @@ var StarSave=(function(){
   });
   window.addEventListener('storage',function(e){
     if(e.key && e.key!==lastKey && !/^fish-company:(career:[ab]|rush:[ab]|v1)$/.test(e.key))return;
-    var changed=!!prepared;
+    var changed=!!prepared || reading;
     if(openTab==='backups')resetPreview();
     refresh();
     if(changed)note('其他页面更改了进度，请重新选择文件。',true);
@@ -3953,6 +4331,238 @@ var StarSave=(function(){
     if(document.hidden || panel.open || paused || canvas.getBoundingClientRect().bottom<0)return;
     frame=(frame+1)%3600;draw();
   },180);
+})();
+
+/*
+ * 给工坊捎句话 · 设计
+ * 展开一封像素信，自己选感受和玩法，原因可留空。信头跟着选择变化，复制后信封盖上小印章。
+ * 玩家可自行选择渠道，也可在了解公开范围后主动打开 GitHub 粘贴提交。收起清空草稿，焦点回到信封。
+ * 验收检查 320px、键盘、拒绝剪贴板、异步回执、隐私隔离与外跳条件。测试只用假窗口。
+ * 接入时加载 voices.css，调用 var dispose = window.PlayerVoice.mount(container,{version:'v0.6',mode:'鱼塘站'});
+ * 地图每次重建 stops 后末尾加入 dispose.trigger。移除容器前调用 dispose()。
+ */
+;(function (host) {
+  'use strict';
+
+  var serial=0,issues='https://github.com/tangqianglong/starwork/issues/new';
+  var feelings=[['我最想','继续'],['我在这里','停下'],['遇到','问题']];
+  var hints=['哪个瞬间让你想再玩一次？','是在哪一步停下的？','当时发生了什么？'];
+  var modes=['整体体验','官网首页','鱼塘站','职场人生','躲主管','潮汐派车','像素印坊',
+    '先当组长','布置小家','第五周夜市','经营工作室','五天搬家','九十秒','双人同屏','收藏柜','街区谜案','v0.4 原版','其他'];
+  function clean(value,max,lines) {
+    if(typeof value!=='string')return '';
+    var controls=lines?/[\x00-\x09\x0b-\x1f\x7f]/g:/[\x00-\x1f\x7f]/g;
+    return value.replace(controls,' ').replace(/^\s+|\s+$/g,'')
+      .slice(0,max).replace(/[\ud800-\udbff]$/,'');
+  }
+
+  function mount(container,options) {
+    var doc=container.ownerDocument,view=doc.defaultView,uid='pv-'+(++serial),
+        version=clean((options||{}).version,24),initial=clean((options||{}).mode,24)||modes[0],
+        title='《摸鱼公司》'+(version?' '+version:''),choices=modes.slice(),
+        root,toggle,seal,body,group,inputs=[],label,mode,reason,preview,count,notice,actions,
+        copy,github,manual,status,close,live=true,revision=0,selected=-1;
+    if(typeof container._playerVoiceUnmount==='function')container._playerVoiceUnmount();
+
+    function add(parent,tag,cls,text) {
+      var el=doc.createElement(tag);
+      el.className='pv-'+cls;
+      if(typeof text==='string')el.textContent=text;
+      parent.appendChild(el);
+      return el;
+    }
+    function button(parent,cls,text,handler) {
+      var el=add(parent,'button',cls,text);
+      el.type='button';
+      el.addEventListener('click',handler);
+      return el;
+    }
+    function hideManual() {
+      manual.hidden=true;
+      manual.value='';
+    }
+    function change() {
+      revision++;
+      hideManual();
+      status.textContent='';
+      root.removeAttribute('data-copied');
+      copy.disabled=github.disabled=selected<0;
+      count.textContent=reason.value.length+' / 120';
+      preview.textContent=selected<0?'选个感受，写给工坊。':headline();
+      reason.placeholder=selected<0?'也可以只选感受。':hints[selected];
+    }
+    function headline() {
+      return (mode.value==='v0.4 原版'?'《摸鱼公司》':title)+' · '+mode.value+' · '+feelings[selected].join('');
+    }
+    function reset() {
+      selected=-1;
+      inputs.forEach(function(input){input.checked=false;});
+      reason.value='';
+      mode.value=initial;
+      change();
+    }
+    function collapse() {
+      if(!live||body.hidden)return;
+      reset();
+      body.hidden=true;
+      toggle.setAttribute('aria-expanded','false');
+      toggle.focus();
+    }
+    function expand() {
+      if(!live)return;
+      if(!body.hidden){collapse();return;}
+      body.hidden=false;
+      toggle.setAttribute('aria-expanded','true');
+      inputs[0].focus();
+      if(root.scrollIntoView)root.scrollIntoView({block:'nearest',inline:'nearest'});
+    }
+    function current(token) {
+      return live&&!body.hidden&&token===revision;
+    }
+    function sendToClipboard(event) {
+      if(event.isTrusted!==true||!live||body.hidden||selected<0)return;
+      var note=clean(reason.value,120,true),text=headline()+(note?'\n'+note:''),
+          token=++revision,clipboard,job;
+      hideManual();
+      root.removeAttribute('data-copied');
+      status.textContent='正在复制…';
+      function done() {
+        if(!current(token))return;
+        root.setAttribute('data-copied','yes');
+        status.textContent='已复制。请自行粘贴到想用的渠道。';
+      }
+      function fallback() {
+        if(!current(token))return;
+        manual.value=text;
+        manual.hidden=false;
+        status.textContent='请手动复制下方文字，可长按或按 Ctrl / ⌘ + C。';
+        manual.focus();
+        manual.select();
+      }
+      try {
+        clipboard=view&&view.navigator&&view.navigator.clipboard;
+        if(!clipboard||typeof clipboard.writeText!=='function'){fallback();return;}
+        job=clipboard.writeText(text);
+        if(job&&typeof job.then==='function')job.then(done,fallback);
+        else fallback();
+      }catch(ignored){fallback();}
+    }
+    function external(event) {
+      if(event.isTrusted!==true||!live||body.hidden||selected<0)return;
+      revision++;
+      try {
+        // 无参数地址，版本、玩法和玩家填写的文字都不会进入 URL。
+        view.open(issues,'_blank','noopener,noreferrer');
+        status.textContent='请在 GitHub 粘贴文字并自行提交。若未打开，请检查弹窗设置。';
+      }catch(ignored){
+        status.textContent='未能打开 GitHub，仍可复制文字自行分享。';
+      }
+    }
+    function keys(e) {
+      if(!live||body.hidden)return;
+      if(e.isComposing||e.keyCode===229){e.stopPropagation();return;}
+      // 交还给外层地图的两个边界，内部则保留原生单选、选择框与文本编辑键。
+      if(e.key==='Tab'&&((e.target===toggle&&e.shiftKey)||(e.target===close&&!e.shiftKey)))return;
+      e.stopPropagation();
+      if(e.key==='Escape'){
+        e.preventDefault();
+        collapse();
+      }
+    }
+    function destroy() {
+      if(!live)return;
+      live=false;revision++;
+      reason.value='';
+      hideManual();
+      root.removeEventListener('keydown',keys);
+      if(root.parentNode===container)container.removeChild(root);
+      if(container._playerVoiceUnmount===destroy)delete container._playerVoiceUnmount;
+    }
+
+    root=add(container,'div','root');
+    toggle=button(root,'trigger','',expand);
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls',uid);
+    seal=add(toggle,'span','letter');
+    seal.setAttribute('aria-hidden','true');
+    add(toggle,'span','caption','给工坊捎句话');
+    add(toggle,'span','mark').setAttribute('aria-hidden','true');
+    body=add(root,'div','body');
+    body.id=uid;
+    body.hidden=true;
+    body.setAttribute('role','group');
+    body.setAttribute('aria-label','给工坊捎句话');
+    group=add(body,'fieldset','choices');
+    add(group,'legend','sr','选一个感受');
+    feelings.forEach(function(parts,index){
+      var row=add(group,'label','option'),input=add(row,'input','radio'),
+          face=add(row,'span','face');
+      input.type='radio';
+      input.name=uid+'-feeling';
+      input.value=parts.join('');
+      input.setAttribute('aria-label',input.value);
+      input.setAttribute('autocomplete','off');
+      add(face,'span','word',parts[0]);
+      add(face,'span','word',parts[1]);
+      input.addEventListener('change',function(){
+        if(input.checked){selected=index;change();}
+      });
+      inputs.push(input);
+    });
+    label=add(body,'label','mode');
+    add(label,'span','label','玩法');
+    mode=add(label,'select','select');
+    mode.setAttribute('autocomplete','off');
+    if(choices.indexOf(initial)===-1)choices.unshift(initial);
+    choices.forEach(function(text){add(mode,'option','item',text).value=text;});
+    mode.addEventListener('change',change);
+
+    preview=add(body,'p','headline');
+    label=add(body,'label','reason');
+    add(label,'span','label','原因（可选）');
+    count=add(label,'span','count');
+    count.setAttribute('aria-hidden','true');
+    reason=add(label,'textarea','note');
+    reason.rows=2;
+    reason.maxLength=120;
+    reason.setAttribute('autocomplete','off');
+    reason.setAttribute('spellcheck','false');
+    reason.setAttribute('autocorrect','off');
+    reason.setAttribute('aria-describedby',uid+'-tip');
+    reason.addEventListener('input',change);
+
+    notice=add(body,'p','tip','请勿填写隐私。不会自动发送，收起即清空。');
+    notice.id=uid+'-tip';
+    add(body,'p','guide','可复制到自选渠道。GitHub 需登录，提交后公开，请在新页面粘贴并自行提交。').id=uid+'-public';
+    actions=add(body,'div','actions');
+    copy=button(actions,'copy','复制文字',sendToClipboard);
+    github=button(actions,'github','打开 GitHub',external);
+    github.setAttribute('aria-describedby',uid+'-public');
+    github.setAttribute('aria-label','打开 GitHub 新建页（新窗口）');
+    status=add(body,'p','status');
+    status.setAttribute('role','status');
+    status.setAttribute('aria-atomic','true');
+    manual=add(body,'textarea','manual');
+    manual.rows=4;
+    manual.readOnly=true;
+    manual.setAttribute('aria-label','手动复制反馈文字');
+    manual.setAttribute('autocomplete','off');
+    manual.setAttribute('spellcheck','false');
+    close=button(body,'close','收起并清空',collapse);
+    reset();
+    root.addEventListener('keydown',keys);
+    destroy.trigger=toggle;
+    container._playerVoiceUnmount=destroy;
+    return destroy;
+  }
+  host.PlayerVoice={mount:mount};
+}(typeof window!=='undefined'?window:this));
+
+;(function(){
+  'use strict';
+  var box=document.getElementById('feedback');
+  if(!box || !box.ownerDocument)return;
+  window.PlayerVoice.mount(box,{version:'v0.6',mode:'整体体验'});
 })();
 </script>
 </body>
